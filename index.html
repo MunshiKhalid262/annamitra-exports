@@ -190,6 +190,16 @@
       border-radius: 10px;
       box-shadow: 0 4px 10px rgba(0,0,0,0.05);
     }
+
+    .contact-icons {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      gap: 15px; /* Spacing between the icons */
+    }
     
     footer {
       background-color: #222;
@@ -304,7 +314,7 @@
     </div>
     
     <div class="text-center mt-5">
-      <a href="https://wa.me/91XXXXXXXXXX" class="btn btn-success">📦 Order Now via WhatsApp</a>
+      <a href="https://wa.me/917679141503" class="btn btn-success">📦 Order Now via WhatsApp</a>
     </div>
   </section>
 
@@ -340,7 +350,7 @@
 
   <section id="contact" class="container py-5 bg-white rounded-lg shadow-sm my-5">
     <h2 class="text-center section-heading">Contact Us</h2>
-    <form action="https://formspree.io/f/mvgqvajw" method="POST" class="col-md-8 offset-md-2 p-4 bg-white rounded-lg shadow-sm">
+    <form action="https://formspree.io/f/xgvzpyoy" method="POST" class="col-md-8 offset-md-2 p-4 bg-white rounded-lg shadow-sm">
       <div class="form-group">
         <label for="name">Full Name</label>
         <input type="text" class="form-control" name="name" id="name" required />
@@ -369,12 +379,19 @@
 
   <footer class="bg-dark text-white text-center py-4">
     <p class="mb-1">&copy; 2025 Annamitra Exports</p>
-    <p>📍 Kolkata, India | 📞 +91-XXXXXXXXXX | ✉️ info@annamitraexports.com</p>
+    <p>📍 Kolkata, India | 📞 +91-7679141503 | ✉️ annamitraricegrains2025@gmail.com</p>
   </footer>
 
-  <a href="https://wa.me/91XXXXXXXXXX" target="_blank" class="whatsapp-button">
-    <img src="https://img.icons8.com/color/48/000000/whatsapp--v1.png" alt="Chat on WhatsApp">
-  </a>
+  <div class="contact-icons">
+    
+    <a href="mailto:annamitraricegrains2025@gmail.com" class="contact-icon email-icon">
+      <img src="https://img.icons8.com/color/48/000000/secured-letter--v1.png" alt="Email Us">
+    </a>
+    
+    <a href="https://wa.me/917679141503" target="_blank" class="contact-icon whatsapp-icon">
+      <img src="https://img.icons8.com/color/48/000000/whatsapp--v1.png" alt="Chat on WhatsApp">
+    </a>
+  </div>
 
   <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
