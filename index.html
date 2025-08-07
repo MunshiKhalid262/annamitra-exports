@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Annamitra Exports - Exporters of high-quality Rice and Dal to global and domestic retailers." />
+  <meta name="keywords" content="Annamitra, rice export, dal export, Indian groceries, wholesale rice, moong dal, Annamitra India" />
+  <meta name="author" content="Annamitra Exports" />
+  <title>Annamitra Exports</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-color: #00563B;
+      --secondary-color: #D4A764;
+      --background-color: #F5F5DC;
+      --text-color: #333333;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--background-color);
+      color: var(--text-color);
+      padding-top: 70px; /* Add padding to prevent content from being hidden by the fixed navbar */
+    }
+    
+    .navbar {
+      background-color: #ffffff !important;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      transition: all 0.3s ease-in-out;
+    }
+    .navbar-brand {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      color: var(--primary-color) !important;
+      display: flex;
+      align-items: center;
+    }
+    .navbar-brand img {
+      height: 40px;
+      margin-right: 10px;
+    }
+
+    .navbar-nav .nav-link {
+      font-weight: 500;
+      color: var(--primary-color) !important;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .navbar-nav .nav-link:hover, .navbar-nav .nav-link.active {
+      color: var(--secondary-color) !important;
+    }
+    .navbar-nav .nav-link:after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      width: 0;
+      height: 2px;
+      background: var(--secondary-color);
+      transition: width 0.3s ease;
+    }
+    .navbar-nav .nav-link:hover:after, .navbar-nav .nav-link.active:after {
+      width: 100%;
+    }
+    
+    .hero {
+      background: url('banner.jpeg') center center no-repeat;
+      background-size: cover;
+      color: white; 
+      height: 105vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero h1, .hero p.lead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    
+    .section-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--primary-color);
+      margin-bottom: 2rem;
+    }
+
+    .card {
+      border: none;
+      border-radius: 15px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    .director-card {
+      text-align: center;
+      padding: 20px;
+    }
+
+    .director-card img {
+      border-radius: 50%;
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      margin-bottom: 15px;
+    }
+    
+    .list-group-item {
+      background-color: transparent;
+      border: none;
+      padding: 0.75rem 0;
+    }
+    .list-group-item::before {
+      content: '✓';
+      color: var(--secondary-color);
+      font-weight: bold;
+      display: inline-block;
+      width: 1em;
+      margin-left: -1em;
+    }
+
+    .btn-primary {
+      background-color: var(--primary-color);
+      border-color: var(--primary-color);
+      border-radius: 50px;
+      padding: 10px 30px;
+      transition: background-color 0.3s ease;
+    }
+    .btn-primary:hover {
+      background-color: #00402C;
+      border-color: #00402C;
+    }
+
+    .btn-success {
+      background-color: #25D366;
+      border-color: #25D366;
+      border-radius: 50px;
+      padding: 10px 30px;
+      transition: transform 0.3s ease;
+    }
+    .btn-success:hover {
+      background-color: #128C7E;
+      border-color: #128C7E;
+      transform: scale(1.05);
+    }
+
+    .whatsapp-button {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1000;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background-color: #25D366;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease;
+    }
+    .whatsapp-button:hover {
+      transform: scale(1.1);
+    }
+    .whatsapp-button img {
+      width: 35px;
+      height: 35px;
+    }
+
+    .pdf-viewer {
+      height: 500px;
+      width: 100%;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+    
+    footer {
+      background-color: #222;
+      color: #ccc;
+    }
+    
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @media (max-width: 991px) {
+      body {
+        padding-top: 10px;
+      }
+      .navbar-nav {
+        background: #fff;
+        border-radius: 5px;
+        padding: 10px;
+        margin-top: 10px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light shadow-sm fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">
+        <img src="logo.jpeg" alt="Annamitra Exports Logo">
+        Annamitra Exports
+      </a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="#about">About Us</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#offer">What We Offer</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#directors">Our Directors</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#contact">Contact Us</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="container">
+      <!-- Visually hidden text for accessibility, as the banner image has text -->
+      <h1 class="visually-hidden">Premium Exporter of Rice & Dal</h1>
+      <p class="lead visually-hidden">Delivering quality Indian groceries worldwide</p>
+    </div>
+  </section>
+
+  <section id="about" class="container py-5 mt-5">
+    <h2 class="text-center section-heading">About Us</h2>
+    <p class="text-center lead text-muted mb-5">
+      Annamitra Exports is a premier exporter of high-quality Indian groceries, including a diverse range of rice and pulses. Our commitment to excellence ensures that we deliver the finest products sourced from trusted farmers and suppliers to domestic and global retailers. We pride ourselves on our quality assurance and reliable service, making us a trusted partner in the food industry.
+    </p>
+
+    <h2 class="text-center section-heading">Why Choose Us?</h2>
+    <div class="row text-center">
+      <div class="col-md-4 mb-4">
+        <div class="p-4">
+          <h3 class="h5 font-weight-bold">🛒 Available Online</h3>
+          <p class="text-muted">Easy ordering through our website or WhatsApp.</p>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="p-4">
+          <h3 class="h5 font-weight-bold">🚚 Fast & Reliable Delivery</h3>
+          <p class="text-muted">Door-to-Door delivery for your convenience.</p>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="p-4">
+          <h3 class="h5 font-weight-bold">🤝 Quality Assurance</h3>
+          <p class="text-muted">Commitment to delivering value and quality with every order.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="offer" class="container py-5 bg-white rounded-lg shadow-sm my-5">
+    <h2 class="text-center section-heading">What We Offer</h2>
+    <p class="text-center lead text-muted mb-5">We offer a wide selection of premium-quality rice and pulses, sourced directly from trusted farmers and suppliers. Whether you're a household buyer, a retailer, or a bulk purchaser, we’ve got you covered with our wholesale, retail, and online shopping options.</p>
+
+    <div class="row text-center mb-5">
+      <div class="col-md-6 mb-4">
+        <div class="card p-4 h-100">
+          <div class="card-body">
+            <h5 class="card-title font-weight-bold text-success">Rice Varieties</h5>
+            <p class="card-text">Wide variety of rice including Basmati, Sona Masoori, Kolam, Parboiled, Brown, etc.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 mb-4">
+        <div class="card p-4 h-100">
+          <div class="card-body">
+            <h5 class="card-title font-weight-bold text-success">Pulses & Dals</h5>
+            <p class="card-text">Different pulses including Toor dal, Moong dal, Urad dal, Chana dal, Masoor dal, and more.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="text-center mt-5">
+      <a href="https://wa.me/91XXXXXXXXXX" class="btn btn-success">📦 Order Now via WhatsApp</a>
+    </div>
+  </section>
+
+  <section id="directors" class="container py-5">
+    <h2 class="text-center section-heading">Meet Our Directors</h2>
+    <div class="row text-center">
+      <div class="col-lg-4 mb-4">
+        <div class="card director-card h-100">
+          <img src="https://placehold.co/150x150" class="mx-auto" alt="Director 1">
+          <h5 class="font-weight-bold">Director Name 1</h5>
+          <p class="text-muted">CEO</p>
+          <p class="card-text">A brief bio about Director 1, highlighting their experience and vision for the company. Mention their expertise and role in the business.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 mb-4">
+        <div class="card director-card h-100">
+          <img src="https://placehold.co/150x150" class="mx-auto" alt="Director 2">
+          <h5 class="font-weight-bold">Director Name 2</h5>
+          <p class="text-muted">COO</p>
+          <p class="card-text">A brief bio about Director 2, focusing on their operational expertise and contributions to the company's success and growth.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 mb-4">
+        <div class="card director-card h-100">
+          <img src="https://placehold.co/150x150" class="mx-auto" alt="Director 3">
+          <h5 class="font-weight-bold">Director Name 3</h5>
+          <p class="text-muted">CFO</p>
+          <p class="card-text">A brief bio about Director 3, covering their financial acumen and strategic planning for the company's long-term sustainability.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="container py-5 bg-white rounded-lg shadow-sm my-5">
+    <h2 class="text-center section-heading">Contact Us</h2>
+    <form action="https://formspree.io/f/mvgqvajw" method="POST" class="col-md-8 offset-md-2 p-4 bg-white rounded-lg shadow-sm">
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" class="form-control" name="name" id="name" required />
+      </div>
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" class="form-control" name="email" id="email" required />
+      </div>
+      <div class="form-group">
+        <label for="message">Your Message</label>
+        <textarea class="form-control" name="message" id="message" rows="5" required></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block mt-3">Send Message</button>
+    </form>
+  </section>
+
+  <section class="container py-5">
+    <h2 class="text-center section-heading">Download Our Catalog</h2>
+    <div class="text-center mb-4">
+      <a href="Annamitra_Product_Catalog.pdf" class="btn btn-primary" download>📥 Download Catalog PDF</a>
+    </div>
+    <div class="mt-4">
+      <iframe class="pdf-viewer" src="Annamitra_Product_Catalog.pdf"></iframe>
+    </div>
+  </section>
+
+  <footer class="bg-dark text-white text-center py-4">
+    <p class="mb-1">&copy; 2025 Annamitra Exports</p>
+    <p>📍 Kolkata, India | 📞 +91-XXXXXXXXXX | ✉️ info@annamitraexports.com</p>
+  </footer>
+
+  <a href="https://wa.me/91XXXXXXXXXX" target="_blank" class="whatsapp-button">
+    <img src="https://img.icons8.com/color/48/000000/whatsapp--v1.png" alt="Chat on WhatsApp">
+  </a>
+
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
