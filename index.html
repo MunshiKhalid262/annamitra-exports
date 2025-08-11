@@ -77,18 +77,51 @@
       position: relative;
     }
 
-    .hero h1, .hero p.lead {
+    /* Styling for the new banner text overlay */
+    .hero-overlay {
       position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background-color: rgba(0, 0, 0, 0.4); /* Dark overlay for better text readability */
+      padding: 20px;
+    }
+
+    .hero-overlay h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-overlay p.lead {
+      font-size: 1.5rem;
+      font-weight: 300;
     }
     
+    /* Responsive font sizing for the banner text */
+    @media (max-width: 768px) {
+      .hero-overlay h1 {
+        font-size: 2.5rem;
+      }
+      .hero-overlay p.lead {
+        font-size: 1.2rem;
+      }
+    }
+    @media (max-width: 576px) {
+      .hero-overlay h1 {
+        font-size: 1.8rem;
+      }
+      .hero-overlay p.lead {
+        font-size: 1rem;
+      }
+    }
+
     .section-heading {
       font-family: 'Playfair Display', serif;
       font-size: 2.5rem;
@@ -102,10 +135,24 @@
       border-radius: 15px;
       transition: transform 0.3s ease, box-shadow 0.3s ease;
       box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      background-color: #f8f9fa; /* Light background for card */
     }
     .card:hover {
       transform: translateY(-5px);
       box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+    
+    .product-card-body {
+      padding: 1.25rem;
+      text-align: center;
+    }
+
+    .product-card-img {
+      width: 100%;
+      height: 300px; /* Fixed height for consistent gallery look */
+      object-fit: cover;
+      border-top-left-radius: 15px;
+      border-top-right-radius: 15px;
     }
 
     .director-card {
@@ -160,37 +207,6 @@
       transform: scale(1.05);
     }
 
-    .whatsapp-button {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      z-index: 1000;
-      width: 60px;
-      height: 60px;
-      border-radius: 50%;
-      background-color: #25D366;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-      transition: transform 0.3s ease;
-    }
-    .whatsapp-button:hover {
-      transform: scale(1.1);
-    }
-    .whatsapp-button img {
-      width: 35px;
-      height: 35px;
-    }
-
-    .pdf-viewer {
-      height: 500px;
-      width: 100%;
-      border: 1px solid #ddd;
-      border-radius: 10px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-    }
-
     .contact-icons {
       position: fixed;
       bottom: 20px;
@@ -199,6 +215,42 @@
       display: flex;
       flex-direction: column;
       gap: 15px; /* Spacing between the icons */
+    }
+
+    .contact-icon {
+      width: 50px; /* Adjusted size for better grouping */
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease;
+    }
+
+    .contact-icon:hover {
+      transform: scale(1.1);
+    }
+
+    .contact-icon img {
+      width: 30px;
+      height: 30px;
+    }
+
+    .whatsapp-icon {
+      background-color: #25D366;
+    }
+
+    .email-icon {
+      background-color: #BB001B;
+    }
+
+    .pdf-viewer {
+      height: 500px;
+      width: 100%;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
     }
     
     footer {
@@ -243,6 +295,9 @@
             <a class="nav-link" href="#offer">What We Offer</a>
           </li>
           <li class="nav-item">
+            <a class="nav-link" href="#products">Products</a>
+          </li>
+          <li class="nav-item">
             <a class="nav-link" href="#directors">Our Directors</a>
           </li>
           <li class="nav-item">
@@ -254,10 +309,9 @@
   </nav>
 
   <section class="hero">
-    <div class="container">
-      <!-- Visually hidden text for accessibility, as the banner image has text -->
-      <h1 class="visually-hidden">Premium Exporter of Rice & Dal</h1>
-      <p class="lead visually-hidden">Delivering quality Indian groceries worldwide</p>
+    <div class="hero-overlay">
+      <h1>ANNAMITRA RICE GRAINS PVT. LTD.</h1>
+      <p class="lead">Various types of rice and pulses are sold here, wholesale, retail and online. We supply goods door to door.</p>
     </div>
   </section>
 
@@ -317,32 +371,77 @@
       <a href="https://wa.me/917679141503" class="btn btn-success">📦 Order Now via WhatsApp</a>
     </div>
   </section>
+  
+  <section id="products" class="container py-5">
+    <h2 class="text-center section-heading">Our Products</h2>
+    <div class="row text-center">
+      <!-- Product Card 1: Urad Dal -->
+      <div class="col-md-3 mb-4">
+        <div class="card h-100">
+          <img src="URAD DAL.jpeg" class="product-card-img" alt="Annamitra Premium Quality Urad Dal">
+          <div class="product-card-body">
+            <h5 class="font-weight-bold">Urad Dal</h5>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Product Card 2: Arhar Dal -->
+      <div class="col-md-3 mb-4">
+        <div class="card h-100">
+          <img src="ARHAR DAL.jpeg" class="product-card-img" alt="Annamitra Premium Quality Arhar Dal">
+          <div class="product-card-body">
+            <h5 class="font-weight-bold">Arhar Dal</h5>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Product Card 3: Toor Dal -->
+      <div class="col-md-3 mb-4">
+        <div class="card h-100">
+          <img src="TOOR DAL.jpeg" class="product-card-img" alt="Annamitra Premium Quality Toor Dal">
+          <div class="product-card-body">
+            <h5 class="font-weight-bold">Toor Dal</h5>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Product Card 4: Chana Dal -->
+      <div class="col-md-3 mb-4">
+        <div class="card h-100">
+          <img src="CHANA DAL.jpeg" class="product-card-img" alt="Annamitra Premium Quality Chana Dal">
+          <div class="product-card-body">
+            <h5 class="font-weight-bold">Chana Dal</h5>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section id="directors" class="container py-5">
     <h2 class="text-center section-heading">Meet Our Directors</h2>
     <div class="row text-center">
       <div class="col-lg-4 mb-4">
         <div class="card director-card h-100">
-          <img src="https://placehold.co/150x150" class="mx-auto" alt="Director 1">
-          <h5 class="font-weight-bold">Director Name 1</h5>
+          <img src="d3.png" class="mx-auto" alt="Director 1">
+          <h5 class="font-weight-bold">Suman Bauri</h5>
           <p class="text-muted">CEO</p>
-          <p class="card-text">A brief bio about Director 1, highlighting their experience and vision for the company. Mention their expertise and role in the business.</p>
+          <p class="card-text">Highlighting their experience and vision for the company. Mention their expertise and role in the business.</p>
         </div>
       </div>
       <div class="col-lg-4 mb-4">
         <div class="card director-card h-100">
-          <img src="https://placehold.co/150x150" class="mx-auto" alt="Director 2">
-          <h5 class="font-weight-bold">Director Name 2</h5>
+          <img src="d2.png" class="mx-auto" alt="Director 2">
+          <h5 class="font-weight-bold">Saha Alam</h5>
           <p class="text-muted">COO</p>
-          <p class="card-text">A brief bio about Director 2, focusing on their operational expertise and contributions to the company's success and growth.</p>
+          <p class="card-text">Focusing on their operational expertise and contributions to the company's success and growth.</p>
         </div>
       </div>
       <div class="col-lg-4 mb-4">
         <div class="card director-card h-100">
-          <img src="https://placehold.co/150x150" class="mx-auto" alt="Director 3">
-          <h5 class="font-weight-bold">Director Name 3</h5>
+          <img src="d1.png" class="mx-auto" alt="Director 3">
+          <h5 class="font-weight-bold">Dipankar Hazra</h5>
           <p class="text-muted">CFO</p>
-          <p class="card-text">A brief bio about Director 3, covering their financial acumen and strategic planning for the company's long-term sustainability.</p>
+          <p class="card-text">Covering their financial acumen and strategic planning for the company's long-term sustainability.</p>
         </div>
       </div>
     </div>
